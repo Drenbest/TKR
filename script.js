@@ -97,6 +97,7 @@ function tayang(ms){
 video.onended=()=>masa.push(setTimeout(tutup,3000));
 $('bunyi').onclick=()=>{video.muted=false;video.currentTime=0;video.play();$('bunyi').hidden=true};
 $('tutup').onclick=tutup;
+$('ulang').onclick=()=>tayang(3000);
 
 const tamat=new Date('2027-01-01T00:00:00+08:00');
 function tick(){
