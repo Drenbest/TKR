@@ -8,6 +8,7 @@ const TAMAT = new Date('2027-01-01T00:00:00+08:00').getTime();
 // ?demo=1 untuk pratonton sambutan tanpa menunggu tengah malam (tidak menjejaskan pelawat biasa)
 const DEMO = new URLSearchParams(location.search).has('demo');
 let dah2027 = DEMO || Date.now() >= TAMAT;
+let teksAngka = dah2027 ? '2027' : '2026'; // 2026 sebelum 2027, bertukar 2027 apabila 2027 tiba
 
 /* ---------- Kanvas 2027 & bunga api ---------- */
 function saiz(cv, ctx, w, h) {
@@ -21,15 +22,29 @@ function bina() {
   const baru = angka.clientWidth, sama = baru === W;
   W = baru; H = W * .38; gap = W / 62; saiz(angka, a, W, H);
   if (sama) return;
+  bentukAngka(false);
+}
+
+// Bentuk titik-titik mengikut teksAngka semasa (2026 atau 2027)
+function bentukAngka(serak) {
+  if (!W) return;
   const o = document.createElement('canvas'); o.width = W; o.height = H;
   const q = o.getContext('2d');
   q.font = `700 ${W * .36}px "Chakra Petch",sans-serif`; q.textAlign = 'center'; q.textBaseline = 'middle';
-  q.fillText('2027', W / 2, H / 2);
+  q.fillText(teksAngka, W / 2, H / 2);
   const data = q.getImageData(0, 0, o.width, o.height).data;
-  dots = [];
+  const baru = [];
   for (let y = gap / 2; y < o.height; y += gap) for (let x = gap / 2; x < o.width; x += gap)
     if (data[((y | 0) * o.width + (x | 0)) * 4 + 3] > 128)
-      dots.push({ tx: x, ty: y, x: calm ? x : Math.random() * W, y: calm ? y : Math.random() * H, vx: 0, vy: 0 });
+      baru.push({ tx: x, ty: y, x: serak && !calm ? Math.random() * W : x, y: serak && !calm ? Math.random() * H : y, vx: 0, vy: 0 });
+  dots = baru;
+  angka.setAttribute('aria-label', teksAngka);
+}
+
+function tukarAngka(teks, serak = true) {
+  if (teksAngka === teks) return;
+  teksAngka = teks;
+  bentukAngka(serak);
 }
 
 // Bunga api HANYA selepas 2027 bermula.
@@ -355,6 +370,7 @@ function mulaApiAmbient() {
 function meraikan() {
   if (disambut) return;
   disambut = true;
+  tukarAngka('2027', true);
   $('pembuka').textContent = 'mengucapkan';
   $('salam').textContent = 'Selamat Tahun Baru 2027';
   $('salam').classList.add('raikan');
