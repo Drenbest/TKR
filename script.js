@@ -73,11 +73,39 @@ document.querySelectorAll('#topo g').forEach((el,i)=>{
   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hantar()}};
 });
 
+let sudah=false,masa=[];
+const video=$('video');
+function tutup(){
+  masa.forEach(clearTimeout);video.pause();
+  $('tirai').hidden=true;
+  dots.forEach(p=>{p.x=Math.random()*W;p.y=Math.random()*H});
+}
+// ms = masa sebelum video dimainkan
+function tayang(ms){
+  masa.forEach(clearTimeout);masa=[];video.pause();
+  const lepas=(d,fn)=>masa.push(setTimeout(fn,d));
+  $('tirai').hidden=false;$('kapsyen').hidden=false;$('kira').hidden=false;
+  video.hidden=true;$('bunyi').hidden=true;$('kira').textContent='';
+  for(let n=Math.ceil(ms/1000);n>0;n--)lepas(ms-n*1000,()=>$('kira').textContent=n);
+  lepas(ms,()=>{
+    $('kapsyen').hidden=true;$('kira').hidden=true;video.hidden=false;
+    video.currentTime=0;video.muted=false;
+    // Pelayar mungkin sekat bunyi automatik: main senyap dan tunjuk butang
+    video.play().catch(()=>{video.muted=true;$('bunyi').hidden=false;video.play().catch(()=>{video.controls=true})});
+  });
+}
+video.onended=()=>masa.push(setTimeout(tutup,3000));
+$('bunyi').onclick=()=>{video.muted=false;video.currentTime=0;video.play();$('bunyi').hidden=true};
+$('ulang').onclick=()=>tayang(3000);
+$('tutup').onclick=tutup;
+
 const tamat=new Date('2027-01-01T00:00:00+08:00');
 function tick(){
   const s=Math.max(0,Math.ceil((tamat-Date.now())/1000));
   $('cd').innerHTML=[['Hari',s/86400|0],['Jam',s/3600%24|0],['Minit',s/60%60|0],['Saat',s%60]]
     .map(([n,v])=>`<div><b>${String(v).padStart(2,'0')}</b>${n}</div>`).join('');
+  const ms=tamat-Date.now();
+  if(!sudah&&ms<=10000){sudah=true;tayang(Math.max(ms,0))}
   if(!s&&!calm)boom();
 }
 $('leds').innerHTML=Array.from({length:16},()=>`<i style="animation-delay:-${Math.random()*2}s"></i>`).join('');
