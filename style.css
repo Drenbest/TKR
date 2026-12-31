@@ -28,6 +28,6 @@ button{font:700 1.05rem 'Chakra Petch',sans-serif;padding:14px 28px;border:0;bor
 #tirai{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:radial-gradient(circle,#16245c,#050a1f 70%);color:#eef4ff;transition:opacity 1s}
 #tirai[hidden]{display:none}
 #tirai.pudar{opacity:0}
-#video{width:min(100%,75vh);aspect-ratio:1;border-radius:12px}
+#video{width:min(100%,42vh);aspect-ratio:9/16;border-radius:12px}
 #kapsyen{font-size:clamp(1.4rem,6vw,2.4rem)}
 #kira{font-size:6rem;min-height:1.6em;color:#3dfc8a}
