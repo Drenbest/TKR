@@ -74,29 +74,28 @@ document.querySelectorAll('#topo g').forEach((el,i)=>{
 });
 
 let sudah=false,masa=[];
+const video=$('video');
 function tutup(){
-  masa.forEach(clearTimeout);
+  masa.forEach(clearTimeout);video.pause();
   $('tirai').hidden=true;
   dots.forEach(p=>{p.x=Math.random()*W;p.y=Math.random()*H});
 }
-// ms = masa sebelum 6 bertukar jadi 7
+// ms = masa sebelum video dimainkan
 function tayang(ms){
-  masa.forEach(clearTimeout);masa=[];
-  const t=$('tirai'),lepas=(d,fn)=>masa.push(setTimeout(fn,d));
-  t.className='';t.hidden=false;
-  $('kapsyen').textContent='Terima kasih, 2026';
-  $('kira').textContent='';
+  masa.forEach(clearTimeout);masa=[];video.pause();
+  const lepas=(d,fn)=>masa.push(setTimeout(fn,d));
+  $('tirai').hidden=false;$('kapsyen').hidden=false;$('kira').hidden=false;
+  video.hidden=true;$('bunyi').hidden=true;$('kira').textContent='';
   for(let n=Math.ceil(ms/1000);n>0;n--)lepas(ms-n*1000,()=>$('kira').textContent=n);
   lepas(ms,()=>{
-    t.className='baru';
-    $('kapsyen').textContent='Selamat Tahun Baru!';
-    $('kira').textContent='';
-    if(!calm)for(let i=0;i<20;i++)lepas(i*300,()=>boom());
+    $('kapsyen').hidden=true;$('kira').hidden=true;video.hidden=false;
+    video.currentTime=0;video.muted=false;
+    // Pelayar mungkin sekat bunyi automatik: main senyap dan tunjuk butang
+    video.play().catch(()=>{video.muted=true;$('bunyi').hidden=false;video.play().catch(()=>{video.controls=true})});
   });
-  lepas(ms+7000,()=>t.className='baru pudar');
-  lepas(ms+8000,tutup);
 }
-$('ulang').onclick=()=>tayang(5000);
+video.onended=()=>masa.push(setTimeout(tutup,3000));
+$('bunyi').onclick=()=>{video.muted=false;video.currentTime=0;video.play();$('bunyi').hidden=true};
 $('tutup').onclick=tutup;
 
 const tamat=new Date('2027-01-01T00:00:00+08:00');
@@ -105,7 +104,7 @@ function tick(){
   $('cd').innerHTML=[['Hari',s/86400|0],['Jam',s/3600%24|0],['Minit',s/60%60|0],['Saat',s%60]]
     .map(([n,v])=>`<div><b>${String(v).padStart(2,'0')}</b>${n}</div>`).join('');
   const ms=tamat-Date.now();
-  if(!sudah&&ms<=10000){sudah=true;tayang(ms>0?ms:3000)}
+  if(!sudah&&ms<=10000){sudah=true;tayang(Math.max(ms,0))}
   if(!s&&!calm)boom();
 }
 $('leds').innerHTML=Array.from({length:16},()=>`<i style="animation-delay:-${Math.random()*2}s"></i>`).join('');
