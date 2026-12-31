@@ -10,14 +10,21 @@
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="tirai" hidden>
+  <p id="kapsyen">Terima kasih, 2026</p>
+  <p id="kira"></p>
+  <video id="video" src="tahun2027.mp4" preload="auto" playsinline hidden></video>
+  <div><button id="bunyi" hidden>🔊 Hidupkan bunyi</button> <button id="tutup">Tutup</button></div>
+</div>
 <main>
-  <header><h1>TKR ADTEC Kampus Kota Kinabalu</h1><h>mengucapkan<h><h1>Selamat Tahun Baru</h1></header>
+  <header><h1>TKR ADTEC Kampus Kota Kinabalu</h1><p>mengucapkan</p><h1>Selamat Tahun Baru</h1></header>
   <canvas id="angka" role="img" aria-label="2027"></canvas>
   <section class="switch"><div id="cd"></div><div id="leds" aria-hidden="true"></div></section>
   <h2>Pilih peranti, terima ucapan</h2>
   <svg id="topo" viewBox="0 0 400 320"></svg>
   <p id="ucap" aria-live="polite">Tekan mana-mana peranti di atas.</p>
   <button id="btn">🎆 Lancarkan bunga api</button>
+  <button id="ulang">▶ Tonton video 2027</button>
 </main>
 <script src="script.js"></script>
 </body>
